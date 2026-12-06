@@ -1,20 +1,25 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schachpartie – DenkArena</title><meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f1513">
+<meta name="theme-color" content="#191D21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20class%3D%22logo%22%20width%3D%2234%22%20height%3D%2234%22%20viewBox%3D%22-3.5%20-6%20116%20116%22%20aria-hidden%3D%22true%22%3E%3Crect%20x%3D%22-3.5%22%20y%3D%22-6%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2225%22%20fill%3D%22%23191D21%22%2F%3E%3Cpath%20d%3D%22M58.5%2092H34v-6h6.5L44.5%2058C42.5%2055%2041%2052.5%2040.5%2050L30%2052.5l-4-2.5%204.5-3-6%20.2-1.5-7L36.5%2026c4-4.5%209.5-7%2014-8l3.5-6%204.5%203.5z%22%20fill%3D%22%23F4F0E8%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2228%22%20r%3D%222.7%22%20fill%3D%22%23191D21%22%2F%3E%3Ccircle%20cx%3D%2227.5%22%20cy%3D%2241.5%22%20r%3D%221.3%22%20fill%3D%22%23191D21%22%2F%3E%3Cpath%20d%3D%22M61.5%2092H86v-6h-6.5l-4.5-30V43l6-5V19h-5.5v6H71v-6h-4.5v6h-5z%22%20fill%3D%22%23C9A45C%22%2F%3E%3C%2Fsvg%3E">
 <style>
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#191D21;--s1:#252B30;--s2:#2F363C;--line:#3A4248;--ink:#F5F4EE;--muted:#B4B9B8;--c-chess:#7CB981;--c-chess-ink:#15281B;--c-chess-text:#8CC791;--c-wz:#E19A64;--c-wz-ink:#2E1C0F;--c-wz-text:#E9A877;--c-sud:#89ACE0;--c-min:#B39AD7;--c-c4:#DF8D81;--sud-text:#89ACE0;--min-text:#B39AD7;--c4-text:#DF8D81;--brand-gold:#C9A45C;--radius:18px}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#F4F2EC;--s1:#FFFFFF;--s2:#ECEBE5;--line:#DCDAD2;--ink:#20282B;--muted:#5E6669;--c-chess:#2F7A3F;--c-chess-ink:#FFFFFF;--c-chess-text:#285C3A;--c-wz:#A85A24;--c-wz-ink:#FFFFFF;--c-wz-text:#9C5220;--c-sud:#4F7FC4;--c-min:#7D5DB0;--c-c4:#C0584A;--sud-text:#285D9F;--min-text:#674493;--c4-text:#9C4035;--brand-gold:#806024}}
+*{box-sizing:border-box}html{background:var(--bg);color:var(--ink)}body{margin:0;font:16px/1.65 Manrope,system-ui,-apple-system,'Segoe UI',sans-serif}a{color:var(--c-chess-text);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--c-chess-text);outline-offset:5px;border-radius:4px}img,svg{max-width:100%}img{display:block;height:auto}p{margin:0 0 1em}h1,h2,h3,h4{line-height:1.2;font-weight:750;overflow-wrap:break-word}h1,h2,h3{letter-spacing:-.025em}h1{font-size:clamp(2.35rem,6vw,4rem);margin:0 0 24px}h2{font-size:clamp(1.7rem,3.8vw,2.5rem);margin:0 0 20px}h3{font-size:1.25rem;margin:0 0 12px}.brand{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;color:var(--ink);font-size:24px;font-weight:400;letter-spacing:.03em;text-decoration:none}.brand b{color:var(--brand-gold);font-weight:400}.logo{flex-shrink:0;background:#191D21;border-radius:9px}.muted,.small{color:var(--muted)}.small{font-size:.875rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @font-face{font-family:"DA Chess";src:url(data:font/woff2;base64,d09GMk9UVE8AAASoAAkAAAAAB8AAAARhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYdgBmAARAE2AiQDFgQGBYQBByAbGgdRlCtKCfBFgm1qtkOfsCE0opF2OmVIhfa395Zs8p/f3/drn3MHZANw31BIVDLihOaQWMHmz8s5C8ZvOd/mfFzBrXq2+AEqkBsKPeFJYgBM6swvWHGRHuTi7bS5QC6yC6TC5E9YKblVkPVA9j977GX22mwFgBlIuVPzXzx84nL631hUYGuoxp3PsXANwDTsOp+0Jm7uosQjhnZrMUn9hCzdrQ+JHkWnCQIDEamKAQmHcQxfXsSlP6r5beZ9OZuf259dqTeV4V+T+ruaI0MkJa+sqW9sHSlvPQJD26qvociUz9yuXG0aIZtWxyF8W78UZBkIAmSwSQV0yRLYP17/6lT+HlDu/TV/ORutH+83OKpd249t/iZAfoPePGq0gEGpYRCKJQxqb6w3yEa2Qs6q4hvbQQsFKlkOGisQqNZAR6xEIAIkFtGl/aqDxGJE0hykEKPQlsFZW6FIRaol12QRA0wIxpQYkgUUJMsyJOBYwuU938imvpxX36P/3wP+1KfPY9d9/DoI8X0a+M2wkM2ms00jpjkyEjBdrkDA5eu6Zkaldet2soXCULbPHGrk/ubpw4MJuJFP3MgmCoO5PiNfCgwl4U6+cN0rwSx29Q5AzGUGRqCjUX9zLGhTqTuBl5RH2jcW2mhXBXba0REp6XAX0CMRXUJqlYZUq2XEXGU6Gwl8h7ZSUdxN/539msciPh5ZNaZX+z9/bqwCfUDlUwjc+1P0h896KvbnunvNxkHc5/XioDfQfd2Iw1ux27E7UfHjCq115T/loLbu0eJFCGASkuLOmd1VsGb/GnndTRqwX1p/CJtFWNNKNpPPH9t/f2GoI1KMphL464lkXMTr1aDaik4t4ov5JnJIcHcER3RoBQUj2pPuKBp9Czs6eopG05uacbcqGTvUg8rljVcvX40cE+UYgENh9kvnv9It9evzKqUypeVwKBQOExIpVyBX+K55pSIrvVyKRMKRaB4ULZbhSpEUcTcxdzf46fn5vulyc+njjb2Lw7ns9YHE/84gIjHPDtvuqFd2XCdrLt3Sd21vv13XhKVXjIPEa97gfJcmIIVGJcAf9ANQbmqdI9j8HQJ6fVgzAGMKFAOKQ6IJMqo4AfYSWSxjVsRpVfffCJtonT5GV4dXd5Dvq0GAfHw/zlHx/pD1+SMAPCyyoDN3+f88lGv7UzJNfnQcDfMyliW41GrEs2WkdykR3oRYRxaAIub0AFEwphBkIVIYZBBJ4dBBQqcgd1oaKij3QYIcgAG0AYWgSkRhUCY1CoctmXQKkCUNY4raeXaREIusin7FwItNJWX39vxXvmktu18y62lu6sD02KkBxRfVfALUXDNUwLlOsHj/FWznIntKwpQSPzU3/bIHTOEIe1wlrqNFIlgVDaNFJYYpJILRJFCgwYpZissrH6dST4VHtQUwLTKtI4nvxWo+UVY1t0MFXA+ECIYYVUkQh2tTNiaup2G6HGLrTbSUZC5cbmWRhVFwo565LgcfCAAAAA==) format("woff2");unicode-range:U+2654-265F;font-display:block}
-:root{--bg:#0f1513;--card:#18211e;--card2:#1f2a26;--text:#ece5d5;--muted:#a3aba4;--brass:#c9a45c;--brass-hi:#e6cf96;--brass-lo:#8a6d33;--line:rgba(232,220,192,.14);--light:#e9e2cf;--dark:#5f7c66;--hl:rgba(214,178,96,.42)}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.brand{font:400 24px Georgia,serif;color:var(--text);text-decoration:none}.brand b{color:var(--brass-hi);font-weight:400}
-.kind{color:var(--muted);font-size:13px;text-align:right}
+/* Brettfarben wie in der App (Satz „Wald“), Rest aus den Website-Tokens */
+:root{--light:#e9e2cf;--dark:#5f7c66;--hl:rgba(214,178,96,.42)}
+main{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(40px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.kind{color:var(--muted);font-size:13px;text-align:right;min-width:0}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 2px}
-.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--brass-lo)}.dot.w{background:#f3ecd9}.dot.b{background:#1b1f1d}
-.bar b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar small{color:var(--muted);margin-left:auto;flex:none}
-.bar.win b{color:var(--brass-hi)}
-.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:100%;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);touch-action:pan-y;user-select:none;container-type:inline-size}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px var(--line)}.dot.w{background:#f3ecd9}.dot.b{background:#1b1f1d}
+.bar b{font-weight:650;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar small{color:var(--muted);margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+.bar.win b{color:var(--c-chess-text)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;width:100%;max-width:100%;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line);touch-action:pan-y;user-select:none;container-type:inline-size}
 .sq{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:var(--light);line-height:1}
 .sq.d{background:var(--dark)}.sq.hl::after{content:"";position:absolute;inset:0;background:var(--hl)}
 /* Figuren wie in der App (Satz „Turnier“): eigene Schrift, Verlauf und Umriss */
@@ -22,18 +27,26 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .pw{background-image:linear-gradient(175deg,#fffdf7 25%,#e7dfcc 65%,#c2b597);-webkit-text-stroke:.3cqw #2a241b;filter:drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.45))}.pb{background-image:linear-gradient(175deg,#57504a 0%,#2a2522 45%,#0d0b0a);-webkit-text-stroke:.26cqw rgba(236,229,213,.6);filter:drop-shadow(0 .5cqw .45cqw rgba(0,0,0,.55))}
 .co{position:absolute;font-size:10px;font-weight:700;opacity:.7}.co.r{left:3px;top:2px}.co.f{right:3px;bottom:1px}.sq .co{color:var(--dark)}.sq.d .co{color:var(--light)}
 .ctrl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
-button,.btn{font:inherit;border:0;cursor:pointer;border-radius:12px;padding:12px 10px;background:var(--card2);color:var(--text);font-weight:600;text-align:center;text-decoration:none;display:block}
-button:disabled{opacity:.35;cursor:default}
-.now{text-align:center;color:var(--muted);font-size:14px;min-height:22px}
-.moves{display:flex;flex-wrap:wrap;gap:2px 8px;max-height:132px;overflow:auto;padding:10px 12px;margin-top:8px;background:var(--card);border-radius:12px;font-size:14px;font-variant-numeric:tabular-nums}
-.moves i{color:var(--muted);font-style:normal}.moves em{font-style:normal;cursor:pointer;padding:0 3px;border-radius:5px}.moves em.on{background:var(--brass-lo);color:var(--text)}
-.res{margin:14px 0 4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.res h1{font:400 24px/1.2 Georgia,serif;margin:0 0 4px}.res p{margin:0;color:var(--muted);font-size:14px}
-.cta{display:grid;gap:10px;margin-top:16px}.btn.primary{background:linear-gradient(180deg,var(--brass-hi),var(--brass));color:#1a1408}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-height:50px;background:var(--s1);color:var(--ink);font-weight:650;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+button:hover,.btn:hover{background:var(--s2)}button:disabled{opacity:.35;cursor:default}
+.ctrl button{min-height:46px}
+.now{text-align:center;color:var(--muted);font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.moves{display:flex;flex-wrap:wrap;gap:2px 8px;max-height:132px;overflow:auto;padding:10px 12px;margin-top:8px;background:var(--s1);border:1px solid var(--line);border-radius:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.moves i{color:var(--muted);font-style:normal}.moves em{font-style:normal;cursor:pointer;padding:0 4px;border-radius:6px}.moves em.on{background:var(--c-chess);color:var(--c-chess-ink)}
+.res{margin:14px 0 4px;padding:18px;background:var(--s1);border:1px solid var(--line);border-radius:var(--radius)}
+.res h1{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}.res p{margin:0;color:var(--muted);font-size:14px}
+.cta{display:grid;gap:10px;margin-top:16px}.btn.primary{background:var(--c-chess);border-color:var(--c-chess);color:var(--c-chess-ink)}.btn.primary:hover{filter:brightness(1.06)}
 .note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px}
 .err{padding:30px 0;text-align:center}
+/* Gedankenleser-Einladung */
+.inv{padding:22px 20px}
+.tag{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.12em;color:var(--c-chess-text);border:1px solid currentColor;border-radius:999px;padding:2px 9px;margin-bottom:12px}
+.inv h1{font-size:26px;margin-bottom:10px}.inv p{font-size:15px;line-height:1.6}
+.code{display:grid;gap:10px;margin-top:18px;padding:16px 12px 12px;background:var(--s2);border-radius:14px;text-align:center}
+.code b{font-size:clamp(22px,7.5vw,30px);font-weight:750;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;color:var(--ink)}
+.code button{min-height:44px;padding:8px 14px;font-size:14px;background:var(--s1)}
 </style></head><body><main>
-<header><a class="brand" href="./">Denk<b>Arena</b></a><span class="kind" id="kind"></span></header>
+<header><a class="brand" href="./"><svg class="logo" width="30" height="30" viewBox="-3.5 -6 116 116" aria-hidden="true"><path d="M58.5 92H34v-6h6.5L44.5 58C42.5 55 41 52.5 40.5 50L30 52.5l-4-2.5 4.5-3-6 .2-1.5-7L36.5 26c4-4.5 9.5-7 14-8l3.5-6 4.5 3.5z" fill="#F4F0E8"/><circle cx="44" cy="28" r="2.7" fill="#191D21"/><circle cx="27.5" cy="41.5" r="1.3" fill="#191D21"/><path d="M61.5 92H86v-6h-6.5l-4.5-30V43l6-5V19h-5.5v6H71v-6h-4.5v6h-5z" fill="#C9A45C"/></svg><span>Denk<b>Arena</b></span></a><span class="kind" id="kind"></span></header>
 <div id="app"></div>
 </main>
 <script>/* Schachpartie als Link teilen – ohne Server: alles steckt im Link hinter dem „#“.
@@ -141,23 +154,26 @@ button:disabled{opacity:.35;cursor:default}
   const app = document.getElementById('app'), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // Gedankenleser-Einladung (…/p#thought=G-…): eigene kleine Seite statt Partie-Decoder
   const TH = {
-    de: ['Gedankenleser-Einladung', 'Du wurdest zu einer Runde Gedankenleser eingeladen. Öffne die Einladung in DenkArena oder gib dort unter Schach → Gedankenleser → „Code eingeben“ diesen Code ein:'],
-    en: ['Mind Reader invitation', 'You have been invited to a round of Mind Reader. Open the invitation in DenkArena, or enter this code under Chess → Mind Reader → “Enter code”:'],
-    tr: ['Akıl Okuyucu daveti', 'Bir Akıl Okuyucu turuna davet edildin. Daveti DenkArena’da aç ya da Satranç → Akıl Okuyucu → “Kodu gir” bölümüne bu kodu yaz:'],
-    es: ['Invitación a Lector de mentes', 'Te han invitado a una ronda de Lector de mentes. Abre la invitación en DenkArena o introduce este código en Ajedrez → Lector de mentes → «Introducir código»:'],
-    pt: ['Convite para Leitor de mentes', 'Você recebeu um convite para uma rodada de Leitor de mentes. Abra o convite no DenkArena ou digite este código em Xadrez → Leitor de mentes → “Digitar código”:'],
-    fr: ['Invitation Lecteur de pensées', 'Tu as reçu une invitation à une partie de Lecteur de pensées. Ouvre l’invitation dans DenkArena ou saisis ce code dans Échecs → Lecteur de pensées → « Saisir un code » :'],
-    it: ['Invito a Lettore di pensieri', 'Hai ricevuto un invito a un round di Lettore di pensieri. Apri l’invito in DenkArena oppure inserisci questo codice in Scacchi → Lettore di pensieri → «Inserisci codice»:'],
-    pl: ['Zaproszenie do Czytania w myślach', 'Zaproszono cię do rundy Czytania w myślach. Otwórz zaproszenie w DenkArena albo wpisz ten kod w Szachy → Czytanie w myślach → „Wpisz kod”:']
+    de: ['Gedankenleser-Einladung', 'Du wurdest zu einer Runde Gedankenleser eingeladen. Öffne die Einladung in DenkArena oder gib dort unter Schach → Gedankenleser → „Code eingeben“ diesen Code ein:', 'Code kopieren', 'Kopiert'],
+    en: ['Mind Reader invitation', 'You have been invited to a round of Mind Reader. Open the invitation in DenkArena, or enter this code under Chess → Mind Reader → “Enter code”:', 'Copy code', 'Copied'],
+    tr: ['Akıl Okuyucu daveti', 'Bir Akıl Okuyucu turuna davet edildin. Daveti DenkArena’da aç ya da Satranç → Akıl Okuyucu → “Kodu gir” bölümüne bu kodu yaz:', 'Kodu kopyala', 'Kopyalandı'],
+    es: ['Invitación a Lector de mentes', 'Te han invitado a una ronda de Lector de mentes. Abre la invitación en DenkArena o introduce este código en Ajedrez → Lector de mentes → «Introducir código»:', 'Copiar código', 'Copiado'],
+    pt: ['Convite para Leitor de mentes', 'Você recebeu um convite para uma rodada de Leitor de mentes. Abra o convite no DenkArena ou digite este código em Xadrez → Leitor de mentes → “Digitar código”:', 'Copiar código', 'Copiado'],
+    fr: ['Invitation Lecteur de pensées', 'Tu as reçu une invitation à une partie de Lecteur de pensées. Ouvre l’invitation dans DenkArena ou saisis ce code dans Échecs → Lecteur de pensées → « Saisir un code » :', 'Copier le code', 'Copié'],
+    it: ['Invito a Lettore di pensieri', 'Hai ricevuto un invito a un round di Lettore di pensieri. Apri l’invito in DenkArena oppure inserisci questo codice in Scacchi → Lettore di pensieri → «Inserisci codice»:', 'Copia codice', 'Copiato'],
+    pl: ['Zaproszenie do Czytania w myślach', 'Zaproszono cię do rundy Czytania w myślach. Otwórz zaproszenie w DenkArena albo wpisz ten kod w Szachy → Czytanie w myślach → „Wpisz kod”:', 'Kopiuj kod', 'Skopiowano']
   };
   const tm = location.href.match(/[#?&]thought=(G-[0-9A-Fa-f]{10})(?![0-9A-Za-z])/);
   if (tm) {
     const c = tm[1].toUpperCase(), th = TH[L] || TH.en;
     const it = `intent://p?thought=${c}#Intent;scheme=denkarena;package=io.github.denkarena;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
     document.title = `${th[0]} – DenkArena`;
-    document.getElementById('kind').textContent = th[0];
-    app.innerHTML = `<div class="res"><h1>${esc(th[0])}</h1><p>${esc(th[1])}</p><p><b style="font-size:1.6em;letter-spacing:.06em;user-select:all">${esc(c)}</b></p></div>
+    app.innerHTML = `<div class="res inv"><span class="tag">BETA</span><h1>${esc(th[0])}</h1><p>${esc(th[1])}</p>
+      <div class="code"><b>${esc(c)}</b><button type="button" id="cp">${esc(th[2])}</button></div></div>
       <div class="cta"><a class="btn primary" href="${/android/i.test(navigator.userAgent) ? it : PLAY}">${t.app}</a><a class="btn" href="${PLAY}">${t.store}</a></div>`;
+    const cp = document.getElementById('cp');
+    cp.onclick = () => { const ok = () => { cp.textContent = th[3]; setTimeout(() => { cp.textContent = th[2]; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(c).then(ok, () => {}); };
     return;
   }
   const code = GameLink.fromUrl(location.href), g = code && GameLink.decode(code);
