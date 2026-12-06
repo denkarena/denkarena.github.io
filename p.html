@@ -139,6 +139,27 @@ button:disabled{opacity:.35;cursor:default}
   document.documentElement.lang = D[L] ? L : 'en';
   const PLAY = 'https://play.google.com/store/apps/details?id=io.github.denkarena';
   const app = document.getElementById('app'), esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // Gedankenleser-Einladung (…/p#thought=G-…): eigene kleine Seite statt Partie-Decoder
+  const TH = {
+    de: ['Gedankenleser-Einladung', 'Du wurdest zu einer Runde Gedankenleser eingeladen. Öffne die Einladung in DenkArena oder gib dort unter Schach → Gedankenleser → „Code eingeben“ diesen Code ein:'],
+    en: ['Mind Reader invitation', 'You have been invited to a round of Mind Reader. Open the invitation in DenkArena, or enter this code under Chess → Mind Reader → “Enter code”:'],
+    tr: ['Akıl Okuyucu daveti', 'Bir Akıl Okuyucu turuna davet edildin. Daveti DenkArena’da aç ya da Satranç → Akıl Okuyucu → “Kodu gir” bölümüne bu kodu yaz:'],
+    es: ['Invitación a Lector de mentes', 'Te han invitado a una ronda de Lector de mentes. Abre la invitación en DenkArena o introduce este código en Ajedrez → Lector de mentes → «Introducir código»:'],
+    pt: ['Convite para Leitor de mentes', 'Você recebeu um convite para uma rodada de Leitor de mentes. Abra o convite no DenkArena ou digite este código em Xadrez → Leitor de mentes → “Digitar código”:'],
+    fr: ['Invitation Lecteur de pensées', 'Tu as reçu une invitation à une partie de Lecteur de pensées. Ouvre l’invitation dans DenkArena ou saisis ce code dans Échecs → Lecteur de pensées → « Saisir un code » :'],
+    it: ['Invito a Lettore di pensieri', 'Hai ricevuto un invito a un round di Lettore di pensieri. Apri l’invito in DenkArena oppure inserisci questo codice in Scacchi → Lettore di pensieri → «Inserisci codice»:'],
+    pl: ['Zaproszenie do Czytania w myślach', 'Zaproszono cię do rundy Czytania w myślach. Otwórz zaproszenie w DenkArena albo wpisz ten kod w Szachy → Czytanie w myślach → „Wpisz kod”:']
+  };
+  const tm = location.href.match(/[#?&]thought=(G-[0-9A-Fa-f]{10})(?![0-9A-Za-z])/);
+  if (tm) {
+    const c = tm[1].toUpperCase(), th = TH[L] || TH.en;
+    const it = `intent://p?thought=${c}#Intent;scheme=denkarena;package=io.github.denkarena;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`;
+    document.title = `${th[0]} – DenkArena`;
+    document.getElementById('kind').textContent = th[0];
+    app.innerHTML = `<div class="res"><h1>${esc(th[0])}</h1><p>${esc(th[1])}</p><p><b style="font-size:1.6em;letter-spacing:.06em;user-select:all">${esc(c)}</b></p></div>
+      <div class="cta"><a class="btn primary" href="${/android/i.test(navigator.userAgent) ? it : PLAY}">${t.app}</a><a class="btn" href="${PLAY}">${t.store}</a></div>`;
+    return;
+  }
   const code = GameLink.fromUrl(location.href), g = code && GameLink.decode(code);
   if (!g) { app.innerHTML = `<p class="err">${t.bad}</p><div class="cta"><a class="btn primary" href="${PLAY}">${t.store}</a></div>`; return; }
 
